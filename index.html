@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Service Enquiry Form</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div class="page">
+
+  <div class="ticket-card">
+
+    <div class="ticket-head">
+      <span class="ticket-eyebrow">Service Enquiry</span>
+      <h1>Book an Audit or Get in Touch</h1>
+      <p class="ticket-sub">Fill in your details below. Choose Virtual Audit to pay &amp; confirm instantly, or Avail Services to send us your enquiry.</p>
+    </div>
+
+    <form id="enquiryForm" novalidate>
+
+      <div class="field-grid">
+
+        <div class="field">
+          <label for="name">Full Name</label>
+          <input type="text" id="name" name="name" placeholder="e.g. Rohan Sharma" required />
+          <span class="error" id="err-name"></span>
+        </div>
+
+        <div class="field">
+          <label for="email">Email Address</label>
+          <input type="email" id="email" name="email" placeholder="you@company.com" required />
+          <span class="error" id="err-email"></span>
+        </div>
+
+        <div class="field">
+          <label for="company">Company Name</label>
+          <input type="text" id="company" name="company" placeholder="e.g. Acme Pvt Ltd" required />
+          <span class="error" id="err-company"></span>
+        </div>
+
+        <div class="field">
+          <label for="mobile">Mobile Number</label>
+          <input type="tel" id="mobile" name="mobile" placeholder="10-digit mobile number" maxlength="10" required />
+          <span class="error" id="err-mobile"></span>
+        </div>
+
+        <div class="field">
+          <label for="employees">Number of Employees</label>
+          <input type="number" id="employees" name="employees" placeholder="e.g. 25" min="1" required />
+          <span class="error" id="err-employees"></span>
+        </div>
+
+        <div class="field">
+          <label for="companyType">Nature of Business</label>
+          <select id="companyType" name="companyType" required>
+            <option value="" disabled selected>Select nature of business</option>
+            <option value="Factory">Factory</option>
+            <option value="Outlet/Shop">Outlet </option>
+            <option value="Establishment"> Shop Establishment</option>
+            <option value="Establishment"> Trading</option>
+            <option value="Establishment"> Construction</option>
+            <option value="Multiple">Multiple</option>
+            <option value="Establishment"> Others</option>
+          </select>
+          <span class="error" id="err-companyType"></span>
+        </div>
+
+      </div>
+
+      <div class="divider"><span>Choose a Service</span></div>
+
+      <div class="service-toggle" role="radiogroup" aria-label="Service type">
+
+        <label class="service-option" data-value="virtual">
+          <input type="radio" name="serviceType" value="virtual" required />
+          <span class="stub-notch"></span>
+          <span class="option-icon">🎯</span>
+          <span class="option-title">Virtual Audit</span>
+          <span class="option-desc">Pay ₹4,999 &amp; confirm your slot instantly</span>
+          <span class="option-check">✓</span>
+        </label>
+
+        <label class="service-option" data-value="avail">
+          <input type="radio" name="serviceType" value="avail" />
+          <span class="stub-notch"></span>
+          <span class="option-icon">🛠️</span>
+          <span class="option-title">Avail Services</span>
+          <span class="option-desc">Send us your enquiry, no payment needed</span>
+          <span class="option-check">✓</span>
+        </label>
+
+      </div>
+      <span class="error" id="err-serviceType"></span>
+
+      <div class="action-panel" id="panel-virtual" hidden>
+        <div class="amount-row">
+          <span>Amount Payable</span>
+          <strong>₹4,999</strong>
+        </div>
+        <button type="button" id="payBtn" class="btn btn-pay">Pay with Razorpay</button>
+        <p class="hint">Your form will be submitted automatically once payment is successful.</p>
+      </div>
+
+      <div class="action-panel" id="panel-avail" hidden>
+        <button type="submit" id="feedbackBtn" class="btn btn-submit">Submit Feedback</button>
+      </div>
+
+      <p class="status" id="statusMsg"></p>
+
+    </form>
+  </div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
